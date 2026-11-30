@@ -1,0 +1,54 @@
+
+
+
+#include <vector>
+#include <string>
+#include <iostream>
+using namespace std;
+
+struct Igrac
+{
+    string ime;
+    int bodovi;
+    int razina;
+}
+;
+
+void dodajBodove(Igrac& igrac, int bonus)
+{
+    igrac.bodovi += bonus;
+}
+
+int main()
+{
+    Igrac igrac1{ "John", 900, 6 };
+    igrac1.bodovi += 150;
+
+    Igrac igrac2{ "Ivan", 1100, 5 };
+
+    vector<Igrac> igraci = { igrac1, igrac2 };
+
+    igraci.push_back({ "Ema", 1550, 7 });
+
+    dodajBodove(igrac1, 100);
+
+    for (int i = 0; i < igraci.size(); i++)
+    {
+        cout << igraci[i].bodovi << endl;
+    }
+
+    if (igrac1.bodovi > igrac2.bodovi)
+    {
+        cout << igrac1.ime;
+    }
+    else if (igrac1.bodovi < igrac2.bodovi)
+    {
+        cout << igrac2.ime;
+    }
+    else
+    {
+        cout << "Imaju jednak broj bodova";
+    }
+
+    return 0;
+}

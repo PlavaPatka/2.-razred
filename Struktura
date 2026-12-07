@@ -100,3 +100,51 @@ int main()
 
     return 0;
 }
+
+
+
+
+
+
+
+
+
+#include <iostream>
+using namespace std;
+
+struct Igrac
+{
+    string ime;
+    int bodovi;
+}
+;
+
+void promjena1(Igrac u)
+{
+    u.bodovi += 5;
+}
+
+void promjena2(Igrac& u)
+{
+    u.bodovi += 5;
+}
+
+bool prolaz(const Igrac& u)
+{
+    if (u.bodovi >= 50)
+    {
+        return true;
+    }
+    else
+    {
+        return false;
+    }
+}
+
+int main()
+{
+    Igrac igrac1("John", 45);
+    promjena1(igrac1);
+    promjena2(igrac1);
+    cout << prolaz(igrac1);
+}

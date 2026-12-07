@@ -148,3 +148,96 @@ int main()
     promjena2(igrac1);
     cout << prolaz(igrac1);
 }
+
+
+
+
+
+
+
+
+
+#include <iostream>
+#include <string>
+using namespace std;
+
+struct  Natjecatelj
+{
+    string ime;
+    int bodovi1;
+    int bodovi2;
+}
+;
+
+int ukupno(const Natjecatelj& n)
+{
+    return n.bodovi1 + n.bodovi2;
+}
+
+void bonusf(Natjecatelj& n, int b)
+{
+    n.bodovi2 += b;
+}
+
+int main()
+{
+    Natjecatelj n1("John", 50,100);
+    int bonus = 50;
+    cout << ukupno(n1) << endl;
+    bonusf(n1, bonus);
+    cout << ukupno(n1) << endl;
+}
+
+
+
+
+
+
+
+
+
+#include <iostream>
+#include <string>
+using namespace std;
+
+struct  Natjecatelj
+{
+    string ime;
+    int bodovi1;
+    int bodovi2;
+}
+;
+
+int ukupno(const Natjecatelj& n)
+{
+    return n.bodovi1 + n.bodovi2;
+}
+
+void bonusf(Natjecatelj& n, int b)
+{
+    n.bodovi2 += b;
+}
+
+string bolji(const Natjecatelj& n1, const Natjecatelj& n2)
+{
+    if ((n1.bodovi1+n1.bodovi2) >= (n2.bodovi1 + n2.bodovi2))
+    {
+        return n1.ime;
+    }
+    else
+    {
+        return n2.ime;
+    }
+}
+
+int main()
+{
+    Natjecatelj n1("John", 50,100);
+    Natjecatelj n2("Ivan", 100, 200);
+    int bonus = 50;
+    cout << ukupno(n1) << endl;
+    bonusf(n1, bonus);
+    cout << ukupno(n1) << endl;
+    cout << bolji(n1, n2);
+    return 0;
+}

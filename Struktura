@@ -303,9 +303,11 @@ int main()
 
 
 
+
 #include <iostream>
 #include <string>
 #include <vector>
+#include <algorithm>
 using namespace std;
 
 struct  knjige
@@ -386,6 +388,15 @@ int indeks(const vector<knjige>& v, const string& naslov) {
     return -1;
 }
 
+bool usporedi(const vector <knjige>& a) {
+    return a.bodovi > a.bodovi;
+}
+
+
+void sortiraj(vector<knjige>& a)
+{
+    sort(a.begin(), a.end(), usporedi);
+}
 
 int main()
 {
@@ -397,4 +408,9 @@ int main()
     brojFilter(v);
     cout << endl << Najveci(v) << endl;
     cout << indeks(v, "Nekaj");
+    sortiraj(v);
+    for (int i = 0;i != v.size();i++)
+    {
+        cout << v[i].ime << " " << v[i].n << " | ";
+    }
 }

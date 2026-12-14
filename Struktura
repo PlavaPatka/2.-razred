@@ -241,3 +241,59 @@ int main()
     cout << bolji(n1, n2);
     return 0;
 }
+
+
+
+
+
+
+
+Z POLJIMA 
+
+
+
+
+
+#include <iostream>
+#include <string>
+using namespace std;
+
+struct  Natjecatelj
+{
+    string ime;
+    int bodovi[2];
+}
+;
+
+int ukupno(const Natjecatelj& n)
+{
+    return n.bodovi[0] + n.bodovi[1];
+}
+
+void bonusf(Natjecatelj& n, int b)
+{
+    n.bodovi[1] += b;
+}
+
+bool odlican(int n)
+{
+    if (n >= 200)
+    {
+        return true;
+    }
+    else
+    {
+        return false;
+    }
+}
+
+int main()
+{
+    Natjecatelj n1("John", {50, 100});
+    Natjecatelj n2("Ivan", {100,200});
+    int bonus = 50;
+    cout << ukupno(n1) << endl;
+    bonusf(n1, bonus);
+    cout << ukupno(n1) << endl;
+    cout << odlican(ukupno(n1)) << endl;
+}

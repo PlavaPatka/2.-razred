@@ -1,0 +1,138 @@
+
+
+
+
+
+EVIDENCIJA POSUDBE OPREME
+
+
+
+
+
+#include <iostream>
+#include <string>
+using namespace std;
+
+struct  predmet
+{
+	string oznaka;
+	string ime;
+	int dostupni;
+	int posudeni;
+}
+;
+
+void Oprema(const predmet& p)
+{
+	int x = p.dostupni - p.posudeni;
+	if (x == 0)
+	{
+		cout << p.oznaka << " " << p.ime << " " << "nema";
+	}
+	else
+	{
+		cout << p.oznaka << " " << p.ime << " " << x;
+	}
+}
+
+int main()
+{
+	predmet p("ttt", "tastatura", 4, 4);
+	Oprema(p);
+}
+
+
+
+
+
+
+DVA NATJECATELJA
+
+
+
+
+
+
+
+
+#include <iostream>
+#include <string>
+using namespace std;
+
+struct natjecanje
+{
+	string ime;
+	int k1;
+	int k2;
+}
+;
+
+void usporedba(const natjecanje& n1, const natjecanje& n2)
+{
+	if ((n1.k1 + n1.k2) > (n2.k1 + n2.k2))
+	{
+		cout << n1.ime << " " << n1.k1 + n1.k2;
+	}
+	else if ((n1.k1 + n1.k2) < (n2.k1 + n2.k2))
+	{
+		cout << n2.ime << " " << n2.k1 + n2.k2;
+	}
+	else
+	{
+		cout << "izjednaceno " << n2.k1 + n2.k2;
+	}
+}
+
+int main()
+{
+	natjecanje n1("A12",40, 35);
+	natjecanje n2("B08",40, 35);
+	usporedba(n1, n2);
+}
+
+
+
+
+
+ONO DODATNO
+
+
+
+
+
+
+#include <iostream>
+#include <string>
+using namespace std;
+
+struct natjecanje
+{
+	string ime;
+	int k1;
+	int k2;
+	int kazneno;
+}
+;
+
+void usporedba(const natjecanje& n1, const natjecanje& n2)
+{
+	if ((n1.k1 + n1.k2-n1.kazneno) > (n2.k1 + n2.k2-n2.kazneno))
+	{
+		cout << n1.ime << " " << n1.k1 + n1.k2-n1.kazneno;
+	}
+	else if ((n1.k1 + n1.k2-n1.kazneno) < (n2.k1 + n2.k2-n2.kazneno))
+	{
+		cout << n2.ime << " " << n2.k1 + n2.k2-n1.kazneno;
+	}
+	else
+	{
+		cout << "izjednaceno " << n2.k1 + n2.k2-n2.kazneno;
+	}
+}
+
+int main()
+{
+	natjecanje n1("A12",40, 35,20);
+	natjecanje n2("B08",40, 35,0);
+	usporedba(n1, n2);
+}

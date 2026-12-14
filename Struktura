@@ -297,3 +297,104 @@ int main()
     cout << ukupno(n1) << endl;
     cout << odlican(ukupno(n1)) << endl;
 }
+
+
+
+
+
+
+#include <iostream>
+#include <string>
+#include <vector>
+using namespace std;
+
+struct  knjige
+{
+    string ime;
+    int n;
+}
+;
+
+int brojNeposudjenih(const vector <knjige>& a)
+{
+    int x=0;
+    for (int i = 0;i != a.size();i++)
+    {
+        if (a[i].n == 0)
+        {
+            x++;
+        }
+    }
+    return x;
+}
+
+int ukupnoPosudbi(const vector <knjige>& a)
+{
+    int x=0;
+    for (int i = 0;i != a.size();i++)
+    {
+        x += a[i].n;
+    }
+    return x;
+}
+
+int brojIznad(const vector <knjige>& a, int p)
+{
+    int x = 0;
+    for (int i = 0;i != a.size();i++)
+    {
+        if (a[i].n > p)
+        {
+            x++;
+        }
+    }
+    return x;
+}
+
+void brojFilter(const vector <knjige>& a)
+{
+    for (int i = 0;i != a.size();i++)
+    {
+        if (a[i].n >= 3)
+        {
+            cout << a[i].ime << " ";
+        }
+    }
+}
+
+int Najveci(const vector <knjige>& a)
+{
+    int x = 0;
+    for (int i = 0;i != a.size();i++)
+    {
+        if (a[i].n > x)
+        {
+            x = i;
+        }
+    }
+    return x;
+}
+
+int indeks(const vector<knjige>& v, const string& naslov) {
+    for (int i = 0; i < v.size();i++)
+    {
+        if (v[i].ime == naslov)
+        {
+            return i;
+        }
+    }
+    return -1;
+}
+
+
+int main()
+{
+    vector <knjige> v = { {"Atlas", 3}, {"Robot", 0}, {"Kod", 5} };
+    int P = 2;
+    cout << brojNeposudjenih(v) << endl;
+    cout << ukupnoPosudbi(v) << endl;
+    cout << brojIznad(v, P) << endl;
+    brojFilter(v);
+    cout << endl << Najveci(v) << endl;
+    cout << indeks(v, "Nekaj");
+}
